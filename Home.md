@@ -5,5 +5,8 @@
 Unity3d scripters can now quickly generate code that is both modular and modal.  This means that code not being used isn't in the active state which is a class.  This stops those crazy run on classes with nested if/case statements.  
 
 In the initial release of Artimech, there is a version of the EventRouter system by **David Koontz and Dan Peschman**.  This allows state machines and other GameObjects to easily "talk" to each other without object dependencies. 
+
+The [Artimech Package](https://github.com/Scramasax/Artimech/blob/master/Artimech.unitypackage) is here and will be shortly available on the [Unity3d Asset Store](https://assetstore.unity.com/). 
+
 ![Artimech Image](http://www.geolan1024.com/Artimech/ArtimechSimple.jpg)
 
