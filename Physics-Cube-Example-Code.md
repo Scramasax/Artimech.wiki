@@ -46,6 +46,7 @@ namespace artiMech
 }
 ```
 
+
 ### The following state shows how physics code is embedded. 
 Under the **#if ARTIMECH_META_DATA** is where the visual system stores its metadata.  _(Metadata being the position, size, alias, and other visual non-game information.)_
 ```
