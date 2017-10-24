@@ -2,5 +2,7 @@
 
 ## Artimech is an open source visual scripting system for Unity3d that creates C# finite state machines that are linked to [Unity3d](https://unity3d.com/) GameObjects.  
 
-Unity3d scripters can now quickly generate code that is both modular and modal.  This means that code not being used isn't in the active state which is a class.  This stops those crazy run on classes with nested if statements.  
+Unity3d scripters can now quickly generate code that is both modular and modal.  This means that code not being used isn't in the active state which is a class.  This stops those crazy run on classes with nested if/case statements.  
+
+In the initial release of Artimech, there is a version of the EventRouter system by **David Koontz and Dan Peschman**  This allows state machines and other GameObjects to easily "talk" to each other without object dependencies. 
 ![Artimech Image](http://www.geolan1024.com/Artimech/ArtimechSimple.jpg)
