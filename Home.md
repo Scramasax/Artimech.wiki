@@ -8,5 +8,5 @@ In the initial release of Artimech, there is a version of the EventRouter system
 
 The [Artimech Package](https://github.com/Scramasax/Artimech/blob/master/Artimech.unitypackage) is here and will be shortly available on the [Unity3d Asset Store](https://assetstore.unity.com/). 
 
-![Artimech Image](http://www.geolan1024.com/Artimech/ArtimechSimple.jpg)
+![Artimech Image](http://www.geolan1024.com/Artimech/artimech.jpg)
 
