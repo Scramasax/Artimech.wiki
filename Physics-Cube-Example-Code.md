@@ -47,46 +47,88 @@ namespace artiMech
 ```
 
 ### The following state shows how physics code is embedded. 
+_Under the_ **#if ARTIMECH_META_DATA** _is where the visual system stores its metadata.  (Metadata being the position, size, alias, and other visual non-game information._
 ```
-/// <summary>
-/// State Conditionals are created to contain the state transition tests. 
-/// </summary>
+#region XML_DATA
+
+#if ARTIMECH_META_DATA
+<!-- Atrimech metadata for positioning and other info using the visual editor.  -->
+<!-- The format is XML. -->
+<!-- __________________________________________________________________________ -->
+<!-- Note: Never make ARTIMECH_META_DATA true since this is just metadata       -->
+<!-- Note: for the visual editor to work.                                       -->
+
+<stateMetaData>
+  <State>
+    <alias>Up</alias>
+    <comment></comment>
+    <posX>326</posX>
+    <posY>40</posY>
+    <sizeX>150</sizeX>
+    <sizeY>80</sizeY>
+  </State>
+</stateMetaData>
+
+#endif
+
+#endregion
 namespace artiMech
 {
-    public class aCubeRest_To_aCubeUp : stateConditionalBase
+    public class aCubeUp : stateGameBase
     {
-        
-        public aCubeRest_To_aCubeUp(string changeStateName) : base (changeStateName)
-        {
-            
-        }
 
-        public override void Enter(baseState state)
+        /// <summary>
+        /// State constructor.
+        /// </summary>
+        /// <param name="gameobject"></param>
+        public aCubeUp(GameObject gameobject) : base (gameobject)
         {
-            
-        }
-
-        public override void Exit(baseState state)
-        {
-            
+            //<ArtiMechConditions>
+            m_ConditionalList.Add(new aCubeUp_To_aCubeRest("aCubeRest"));
         }
 
         /// <summary>
-        /// Test conditionals are placed here.
+        /// Updates from the game object.
         /// </summary>
-        /// <param name="state"></param>
-        /// <returns>true or false depending if transition conditions are met.</returns>
-        public override string UpdateConditionalTest(baseState state)
+        public override void Update()
         {
-            string strOut = null;
+            base.Update();
+        }
 
-            stateGameBase gamebase = (stateGameBase)state;
-            aMechCube script = gamebase.StateGameObject.GetComponent<aMechCube>();
-            if (gamebase.StateTime > script.m_RestTime)
-                strOut = m_ChangeStateName;
+        /// <summary>
+        /// Fixed Update for physics and such from the game object.
+        /// </summary>
+        public override void FixedUpdate()
+        {
+            base.FixedUpdate();
+            Rigidbody rigidbody = m_GameObject.GetComponent<Rigidbody>();
+            aMechCube script = m_GameObject.GetComponent<aMechCube>();
 
+            rigidbody.AddForce(Vector3.up * script.m_UpForce);
+        }
 
-            return strOut;
+        /// <summary>
+        /// For updateing the unity gui.
+        /// </summary>
+        public override void UpdateEditorGUI()
+        {
+            base.UpdateEditorGUI();
+        }
+
+        /// <summary>
+        /// When the state becomes active Enter() is called once.
+        /// </summary>
+        public override void Enter()
+        {
+            base.Enter();
+        }
+
+        /// <summary>
+        /// When the state becomes inactive Exit() is called once.
+        /// </summary>
+        public override void Exit()
+        {
+            base.Exit();
         }
     }
 }
